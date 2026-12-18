@@ -7,7 +7,9 @@
   <img src="https://img.shields.io/github/last-commit/hippomasters/delhi-pm25-forecast?label=data%20updated&color=D8433C" alt="Data updated">
 </p>
 
-Every winter, Delhi's air reaches Very poor or Severe levels on most days. This project forecasts the daily PM2.5 level for the next 7 days, so people can plan around the worst days. A new forecast is made every morning.
+**Delhi PM2.5 Forecast** is an end-to-end machine learning project that predicts air pollution in Delhi. Each morning it collects new data from 25 government monitoring stations and forecasts the daily PM2.5 level for the next 7 days. A Power BI report shows the result.
+
+PM2.5 is fine dust in the air that damages the lungs. In winter, Delhi's PM2.5 reaches Very poor or Severe levels on most days. The forecast tells people which days ahead will be the worst.
 
 <img src="docs/img/forecast.png" alt="Example 7-day forecast" width="100%">
 
