@@ -532,6 +532,7 @@ What the diagnosis found:
 
 **Data.**
 
+- The forecast was not compared with official or operational forecasts (SAFAR, the IITM air-quality early warning system, CAMS). The only baselines are the benchmarks in section 6.
 - The data hold no fire, traffic, industry, boundary-layer or satellite inputs. Station weather has gaps of 26 % to 43 % and was not used.
 - The 2026 station list grows from 40 to 59. The target uses the fixed core set of 25 stations.
 - Diwali dates come from published calendars. The 2018 date was not checked on a page. The stubble window (15 Oct – 30 Nov) is an analysis window, not a documented fact.

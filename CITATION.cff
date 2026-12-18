@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this project, cite it using the information below."
+type: software
+title: "Delhi PM2.5 Forecast"
+authors:
+  - family-names: Gadwal
+    given-names: Aditya
+repository-code: "https://github.com/hippomasters/delhi-pm25-forecast"
+license: MIT
