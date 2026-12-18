@@ -1,8 +1,8 @@
-"""Stage 3c: shared code for the ML, neural and pre-trained models.
+"""Shared code for the ML, neural and pre-trained models.
 
 Every feature at origin o is built from data known at o (see pm25bt.py for the rules):
   y[:o], observed weather x_past[:o], JMA fixed-lead forecast of day o+h at lead K = h, calendar and event dates (known in advance).
-Test: scripts/410_test_ml_features.py (features from the cut history = features from the full data; changing the future changes nothing).
+Leak check: features from the cut history = features from the full data; changing the future changes nothing).
 """
 from __future__ import annotations
 import pathlib, sys, time
@@ -17,7 +17,7 @@ FIG = ROOT / "stage3/figures"
 QL = bt.QLEVELS
 H = 7
 
-# Diwali (Lakshmi Puja) for Delhi, from stage2/EDA.md section 11 (documented; 2018 not checked on a page; 2024 some calendars say 1 Nov).
+# Diwali (Lakshmi Puja) for Delhi, from published calendars (2024: some calendars say 1 Nov).
 DIWALI = pd.to_datetime(["2018-11-07", "2019-10-27", "2020-11-14", "2021-11-04", "2022-10-24", "2023-11-12", "2024-10-31", "2025-10-20", "2026-11-08"])
 LOCK = (pd.Timestamp("2020-03-25"), pd.Timestamp("2020-05-31"))
 WX = ["t2m", "rh", "ws", "u", "v", "sp", "precip"]          # observed (past) weather

@@ -1,6 +1,6 @@
-"""Hold-out step 3 (task t_46b973e8, protocol sections 3-4 and 7): fit one model ONCE at origin 2026-11-08, then roll through the hold-out origins.
-Usage: python -I scripts/621_holdout_run.py <gbm|mlp|dhr|naive> --root DIR_WITH_data/processed --out OUT_DIR [--leaktest-only | --no-leaktest]
-Frozen configuration (protocol section 3.1). No tuning, no refit after the first origin. Only state (history, lags, weather, DHR state) is updated.
+"""Fit one model ONCE at a first origin, then roll it through the later origins (used for the hold-out test and the daily forecast).
+Usage: python -I src/run_ml.py <gbm|mlp|dhr|naive> --root DIR_WITH_data/processed --out OUT_DIR [--leaktest-only | --no-leaktest]
+Frozen configuration. No tuning, no refit after the first origin. Only state (history, lags, weather, DHR state) is updated.
 The leak test replaces target values, observed weather (all after 2026-11-08) and forecast rows for days after 2026-11-15 by random numbers and fits again at the
 first origin only; the first-origin forecast must not change. This script never reads a score of the hold-out window."""
 import sys, os, json, time, pathlib, argparse, platform, warnings
@@ -14,7 +14,7 @@ ap.add_argument("--first", default="2026-11-08"); ap.add_argument("--last", defa
 ap.add_argument("--leaktest-only", action="store_true"); ap.add_argument("--no-leaktest", action="store_true")
 a = ap.parse_args()
 OUT = pathlib.Path(a.out); OUT.mkdir(parents=True, exist_ok=True)
-FIRST = pd.Timestamp(a.first)   # 2026-11-08 for the hold-out; other values only for the regression test against Stage 3
+FIRST = pd.Timestamp(a.first)   # first origin (2026-11-08 for the hold-out test)
 GBM_PARAMS = dict(num_leaves=16, learning_rate=0.02, n_estimators=400, min_child_samples=20, colsample_bytree=0.5, reg_lambda=0.0, subsample=0.7)   # gbm3c_tuning_main_log.csv, row 2026-01-10
 MLP_CFG = {2026: dict(hidden=128, drop=0.3, wd=0.01, lr=0.001, layers=1)}                                                                          # c3nn_params_mlp_log.json, key 2026
 

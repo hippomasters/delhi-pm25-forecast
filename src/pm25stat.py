@@ -1,4 +1,4 @@
-"""Stage 3b: statistical models (FPP) for the backtest framework `pm25bt`.
+"""Statistical models (FPP) for the backtest framework `pm25bt`.
 
 All models use only information at the origin (history y[:o], observed weather x_past[:o], fixed-lead weather forecasts with lead K >= h).
 Parameters are estimated at the refit origins. Between refits the parameters stay fixed and the state is updated with the new observations

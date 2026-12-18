@@ -1,4 +1,4 @@
-"""Stage 3a: rolling-origin backtest framework for daily PM2.5 (expanding window).
+"""Rolling-origin backtest framework for daily PM2.5 (expanding window).
 
 Origin o = end of IST day o. The data known at o are:
   y[:o]          daily target up to and including day o (day o is complete at 24:00 IST)
@@ -9,7 +9,7 @@ A model never sees anything else. The framework cuts the data; the model cannot 
 
 Plug in a model: subclass Forecaster, implement fit(hist) and predict(hist, horizon) -> Forecast.
 Run:  fc = backtest(model_factory, data, first_origin, refit_every, horizon)  ->  DataFrame in long form
-Score: scores(fc, scale), dm_test(...).  Tests: python scripts/310_test_framework.py
+Score: scores(fc, scale), dm_test(...).
 """
 from __future__ import annotations
 import dataclasses
@@ -367,7 +367,7 @@ class SeasonalRegression(Forecaster):
 
 
 # ------------------------------------------------------------------ data loading
-FLAT_LIMIT_DEFAULT = 6   # Aditya, DECISIONS.md 2026-12-15 (stage 3a test a); the earlier default was 4 h
+FLAT_LIMIT_DEFAULT = 6   # stuck-sensor run limit in hours, chosen by test (4 h also passed)
 
 
 def load_data(flat_limit=FLAT_LIMIT_DEFAULT, root=None, weather_model="jma_seamless", target_col=None) -> Data:

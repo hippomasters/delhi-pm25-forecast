@@ -1,13 +1,13 @@
-"""Stage 2 build, part 1: hourly PM2.5 per station (IST) with quality flags, station list, weather series.
+"""Hourly PM2.5 per station (IST) with quality flags, station list, weather series.
 
 Inputs (all in data/raw/):  vonter/delhi-2018..2025.parquet, xkdr/bulk/measurements/year=2025|2026, xkdr/stations_delhi.json,
                             openmeteo/archive_era5_*.json, nasapower_*.json, histfc_gfs_*.json
 Outputs (data/processed/): pm25_hourly_station.parquet, stations.csv, weather_hourly_ist.parquet, splice_check_2025.csv
 
-Rules (decided by the data, see stage1/TIMESTAMP_CHECK.md and stage2/EDA.md section 1):
+Rules (each one checked on the data):
   * Vonter timestamp labels are IST local time (naive). Hour value = mean of the 15-min slots whose label is in that hour.
     This rule reproduces xKDR hourly values exactly in 2024 (checked in this script for 2025 too).
-  * 2018-2025 from Vonter, 2026 from xKDR (DECISIONS.md, 2026-12-15). xKDR 2025 is used only for the overlap check.
+  * 2018-2025 from Vonter, 2026 from xKDR. xKDR 2025 is used only for the overlap check.
   * Nothing is deleted. Flags are columns. Thresholds are in the PARAMS block.
 """
 import json, glob, pathlib

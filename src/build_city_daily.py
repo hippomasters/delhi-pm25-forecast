@@ -1,4 +1,4 @@
-"""Stage 2 build, part 2: city series (hourly and daily) and station daily series, from data/processed/pm25_hourly_station.parquet.
+"""City series (hourly and daily) and station daily series, from data/processed/pm25_hourly_station.parquet.
 
 City-level variants (all are facts; none is chosen):
   mean_all    mean over all stations with a valid value in that hour

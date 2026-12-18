@@ -1,6 +1,6 @@
-"""Stage 3c (neural): MLP and N-HiTS trained from scratch (PyTorch, CPU), direct multi-horizon, quantile (pinball) loss.
+"""MLP and N-HiTS trained from scratch (PyTorch, CPU), direct multi-horizon, quantile (pinball) loss.
 
-Plugs into the Stage 3a framework (pm25bt.py). Features come from scripts/ml_common.py (read only, not changed here).
+Plugs into the backtest framework (pm25bt.py). Features come from ml_common.py.
   arch "mlp"   : MLP on engineered origin features (lags, rolling stats, past weather) and, for each of the 7 target days,
                  calendar, Diwali/stubble flags and the JMA forecast at lead K = h.
   arch "nhits" : N-HiTS (Challu et al. 2023): 3 blocks, input pooling 4/2/1, hierarchical interpolation, residual backcast on

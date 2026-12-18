@@ -1,4 +1,4 @@
-"""Stage 3a, step 2: build daily fixed-lead weather-forecast series from the raw previous-runs JSON (script 300).
+"""Build daily fixed-lead weather-forecast series from the raw previous-runs JSON.
 Valid day D (IST). Column <var>_L<K> = forecast issued ~K*24 h before the valid hour (previous_dayK).
 Run alignment (measured 2026-12-15 with the Open-Meteo single-runs API, GFS): the value for valid hour v comes from the run
 floor_to_6h(v - 24*K h). So lead is 24K to 24K+5 h.

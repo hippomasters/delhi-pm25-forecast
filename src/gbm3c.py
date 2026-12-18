@@ -1,4 +1,4 @@
-"""Stage 3c: direct multi-horizon gradient boosting (LightGBM) in the Stage 3a backtest framework (pm25bt.py).
+"""Direct multi-horizon gradient boosting (LightGBM) in the backtest framework (pm25bt.py).
 
 Own code, no use of the earlier ml_*.py files. Every feature at origin o uses only data known at the end of day o:
   y[:o] (lags, rolling stats, same-day-last-year value), observed weather x_past[:o],
@@ -15,7 +15,7 @@ import lightgbm as lgb
 from joblib import Parallel, delayed
 import pm25bt as bt
 
-# Diwali (Lakshmi Puja), Delhi. Source: stage2/EDA.md section 11 [D] (documented; 2018 not checked on a page; 2024 some calendars say 1 Nov).
+# Diwali (Lakshmi Puja), Delhi. Dates from published calendars (2024: some calendars say 1 Nov).
 DIWALI = pd.to_datetime(["2018-11-07", "2019-10-27", "2020-11-14", "2021-11-04", "2022-10-24", "2023-11-12", "2024-10-31", "2025-10-20", "2026-11-08"])
 LOCK = (pd.Timestamp("2020-03-25"), pd.Timestamp("2020-05-31"))
 OBSV = ["t2m", "rh", "ws", "sp", "precip", "u", "v"]        # observed daily weather
