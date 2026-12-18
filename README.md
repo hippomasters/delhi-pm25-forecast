@@ -1,33 +1,35 @@
-![Delhi PM2.5 Forecast](docs/img/banner.svg)
+<p align="center">
+  <img src="docs/img/hero.png" alt="Delhi daily PM2.5 since 2018, coloured by air quality, followed by the 7-day forecast" width="100%">
+</p>
 
-Every winter, Delhi's air reaches Very poor or Severe levels on most days. This project forecasts the daily PM2.5 level for the next 7 days, so people can plan around the worst days.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-16181D" alt="MIT licence"></a>
+  <img src="https://img.shields.io/badge/python-3.12-16181D" alt="Python 3.12">
+  <img src="https://img.shields.io/github/last-commit/hippomasters/delhi-pm25-forecast?label=data%20updated&color=D8433C" alt="Data updated">
+</p>
 
-![Example forecast](docs/img/forecast_example.svg)
+Every winter, Delhi's air reaches Very poor or Severe levels on most days. This project forecasts the daily PM2.5 level for the next 7 days, so people can plan around the worst days. A new forecast is made every morning.
 
-## What it does
-
-- Gets new PM2.5 data from 25 CPCB monitoring stations and new weather data every day.
-- Forecasts the daily average PM2.5 for each of the next 7 days, with a likely range.
-- Publishes the forecast as data tables in [`report/`](report/). A Power BI report reads them.
+<img src="docs/img/forecast.png" alt="Example 7-day forecast" width="100%">
 
 ## How it works
 
-![How it works](docs/img/pipeline.svg)
+<img src="docs/img/pipeline.png" alt="Collect, forecast, publish: one run every morning" width="100%">
 
-| Part | Method |
+| | |
 |---|---|
-| Data | Hourly PM2.5 from CPCB stations (2018–2026), cleaned for stuck and capped sensor values. Observed weather (ERA5) and weather forecasts (JMA, through Open-Meteo). |
-| Models | **GBM** (LightGBM), **MLP** (PyTorch) and **DHR** (dynamic harmonic regression), each trained on Delhi data. |
-| Ensemble | The three forecasts are averaged. Conformal calibration sets the likely range. |
-| Testing | Rolling-origin backtest over 2022–2026 with 11,620 forecasts. Each forecast uses only data available on its day. |
+| **Data** | Hourly PM2.5 from 25 CPCB stations, 2018 to today, cleaned for stuck and capped sensor values. Observed weather (ERA5) and weather forecasts (JMA). |
+| **Models** | Gradient boosting (LightGBM), a neural network (PyTorch) and a dynamic harmonic regression, each trained on Delhi data. |
+| **Ensemble** | The three forecasts are averaged. Conformal calibration sets the likely range. |
+| **Testing** | Rolling-origin backtest over 2022–2026, 11,620 forecasts. Each forecast uses only data available on its day. |
 
 ## Results
 
-- **33 % lower forecast error** than a last-value forecast (CRPS, 2022–2026 backtest).
-- Better in each of the 4 winters tested.
-- The 90 % range contains the actual value 91 % of the time.
+- **33 % lower forecast error** than a last-value forecast (CRPS, 2022–2026 backtest)
+- Better in each of the 4 winters tested
+- The 90 % range contains the actual value 91 % of the time
 
-Full method and results: [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md).
+Full method and results: [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)
 
 ## Use the daily forecast
 
@@ -46,7 +48,8 @@ print(pd.read_csv(url)[["Date", "PM25"]])
 | `report/stations.csv` | Each station on the newest complete day, with coordinates |
 | `report/station_daily.csv` | Each station, last 30 days |
 
-## Run the model
+<details>
+<summary><b>Run the model yourself</b></summary>
 
 Install (Python 3.12):
 
@@ -70,7 +73,10 @@ python -I src/run_ml.py gbm --root <root> --out out --first 2026-12-15
 
 Models: `gbm`, `mlp`, `dhr`, `naive`. Output in `out/`: `holdout_fc_<model>.parquet` (point forecast and 19 quantiles for each origin and horizon) and a run-info JSON. By default the script also runs a leak test (it changes future data and checks that the first forecast stays the same). Add `--no-leaktest` to skip it.
 
-## Project structure
+</details>
+
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 src/
@@ -86,6 +92,8 @@ docs/                 technical report and figures
 ```
 
 Built with Python, pandas, LightGBM, PyTorch, statsmodels, GitHub Actions and Power BI.
+
+</details>
 
 ## Data sources
 
