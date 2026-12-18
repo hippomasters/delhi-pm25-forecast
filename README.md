@@ -4,7 +4,6 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-16181D" alt="MIT licence"></a>
-  <img src="https://img.shields.io/badge/python-3.12-16181D" alt="Python 3.12">
   <img src="https://img.shields.io/github/last-commit/hippomasters/delhi-pm25-forecast?label=data%20updated&color=D8433C" alt="Data updated">
 </p>
 
@@ -16,12 +15,7 @@ Every winter, Delhi's air reaches Very poor or Severe levels on most days. This 
 
 <img src="docs/img/pipeline.png" alt="Collect, forecast, publish: one run every morning" width="100%">
 
-| | |
-|---|---|
-| **Data** | Hourly PM2.5 from 25 CPCB stations, 2018 to today, cleaned for stuck and capped sensor values. Observed weather (ERA5) and weather forecasts (JMA). |
-| **Models** | Gradient boosting (LightGBM), a neural network (PyTorch) and a dynamic harmonic regression, each trained on Delhi data. |
-| **Ensemble** | The three forecasts are averaged. Conformal calibration sets the likely range. |
-| **Testing** | Rolling-origin backtest over 2022–2026, 11,620 forecasts. Each forecast uses only data available on its day. |
+**Models:** gradient boosting (LightGBM), a neural network (PyTorch) and a dynamic harmonic regression, each trained on Delhi data. Their forecasts are averaged.
 
 ## Results
 
@@ -33,20 +27,13 @@ Full method and results: [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)
 
 ## Use the daily forecast
 
-The newest forecast is in [`report/forecast.csv`](report/forecast.csv). It changes every day.
+The newest forecast is in [`report/forecast.csv`](report/forecast.csv), updated every morning.
 
 ```python
 import pandas as pd
 url = "https://raw.githubusercontent.com/hippomasters/delhi-pm25-forecast/main/report/forecast.csv"
 print(pd.read_csv(url)[["Date", "PM25"]])
 ```
-
-| File | Content |
-|---|---|
-| `report/forecast.csv` | Forecast for the next 7 days (µg/m³) and the usual range for each date |
-| `report/city_daily.csv` | Delhi daily average, last 90 days |
-| `report/stations.csv` | Each station on the newest complete day, with coordinates |
-| `report/station_daily.csv` | Each station, last 30 days |
 
 <details>
 <summary><b>Run the model yourself</b></summary>
