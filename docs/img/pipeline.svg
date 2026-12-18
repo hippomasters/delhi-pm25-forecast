@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="190" viewBox="0 0 760 190" font-family="DejaVu Sans, Segoe UI, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker></defs>
+  <rect width="760" height="190" rx="12" fill="#F4F5F7"/>
+  <g font-size="12" fill="#1B2433">
+    <rect x="20" y="30" width="160" height="130" rx="10" fill="#fff" stroke="#D5DAE2"/>
+    <text x="100" y="58" text-anchor="middle" font-weight="bold" font-size="14">Data</text>
+    <text x="100" y="84" text-anchor="middle">PM2.5, 25 CPCB</text>
+    <text x="100" y="100" text-anchor="middle">stations (OpenAQ)</text>
+    <text x="100" y="124" text-anchor="middle">Weather + weather</text>
+    <text x="100" y="140" text-anchor="middle">forecasts (Open-Meteo)</text>
+
+    <rect x="220" y="30" width="300" height="130" rx="10" fill="#fff" stroke="#D5DAE2"/>
+    <text x="370" y="58" text-anchor="middle" font-weight="bold" font-size="14">Model</text>
+    <rect x="236" y="72" width="80" height="34" rx="6" fill="#EEF0F3"/><text x="276" y="94" text-anchor="middle">GBM</text>
+    <rect x="330" y="72" width="80" height="34" rx="6" fill="#EEF0F3"/><text x="370" y="94" text-anchor="middle">MLP</text>
+    <rect x="424" y="72" width="80" height="34" rx="6" fill="#EEF0F3"/><text x="464" y="94" text-anchor="middle">DHR</text>
+    <text x="370" y="132" text-anchor="middle">equal-weight average</text>
+    <text x="370" y="148" text-anchor="middle">+ calibrated 90 % range</text>
+
+    <rect x="560" y="30" width="180" height="130" rx="10" fill="#1B2433"/>
+    <text x="650" y="58" text-anchor="middle" font-weight="bold" font-size="14" fill="#fff">Daily output</text>
+    <text x="650" y="88" text-anchor="middle" fill="#fff">7-day PM2.5</text>
+    <text x="650" y="104" text-anchor="middle" fill="#fff">forecast</text>
+    <text x="650" y="132" text-anchor="middle" fill="#C5CBD6">report/*.csv,</text>
+    <text x="650" y="148" text-anchor="middle" fill="#C5CBD6">updated every day</text>
+  </g>
+  <line x1="182" y1="95" x2="216" y2="95" stroke="#6B7280" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="522" y1="95" x2="556" y2="95" stroke="#6B7280" stroke-width="2" marker-end="url(#a)"/>
+</svg>

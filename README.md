@@ -1,42 +1,30 @@
 # Delhi PM2.5 forecast
 
-Forecasts the daily average PM2.5 in Delhi for the next 7 days, with a calibrated range. The final model is an equal-weight ensemble of gradient boosting (LightGBM), a small neural network (PyTorch) and a dynamic harmonic regression.
+A 7-day forecast of daily PM2.5 in Delhi, with a calibrated range. It runs every day on new station and weather data.
 
-## Install
+![How it works](docs/img/pipeline.svg)
 
-Python 3.12:
+## The problem
 
-```
-pip install -r requirements.txt
-```
+Winter air in Delhi is Very poor or Severe on most days. People need to know which days ahead are the worst.
 
-## Run
+![Delhi PM2.5 through the year](docs/img/typical_year.svg)
 
-The scripts read input tables from `data/processed/`. This repository does not include the data. Sources: CPCB station data (through OpenAQ and public mirrors) and Open-Meteo weather.
+## How well it forecasts
 
-Fit one model at a first origin and forecast forward, 1 to 7 days ahead:
+![Average forecast error by days ahead](docs/img/error_by_horizon.svg)
 
-```
-python -I src/run_ml.py <gbm|mlp|dhr|naive> --root <folder with data/processed> --out <output folder> --first 2026-12-15
-```
+![Range coverage](docs/img/range_coverage.svg)
 
-Input tables for `run_ml.py`: `target_core_daily.parquet`, `weather_obs_daily.parquet`, `weather_fc_daily_jma_seamless.parquet`.
+On an untouched test (9 Nov – 15 Dec 2026), a winter much cleaner than usual, the model did not beat the last-value forecast. Full results and limits: [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md).
 
 ## Files
 
-| File | Purpose |
+| Folder or file | Content |
 |---|---|
-| `src/pm25bt.py` | Backtest framework (no look-ahead), benchmarks, scores |
-| `src/pm25stat.py` | Statistical models: TSLM, ETS, STL + ETS, ARIMA, DHR |
-| `src/gbm3c.py` | GBM model |
-| `src/c3nn_models.py`, `src/ml_common.py` | MLP model and shared features |
-| `src/run_ml.py` | Fit once, roll forward |
-| `src/build_*.py` | Data tables from raw files |
-
-## More
-
-- Method, results and limits: [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)
-- Daily report data: [hippomasters/delhi-pm25-data](https://github.com/hippomasters/delhi-pm25-data)
+| `src/` | Model and backtest code (Python: LightGBM, PyTorch, statsmodels) |
+| `report/` | Daily forecast and data tables, updated every day |
+| `docs/TECHNICAL_REPORT.md` | Method, results and limits |
 
 ## License
 
