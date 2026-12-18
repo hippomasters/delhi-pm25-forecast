@@ -51,3 +51,7 @@ The raw data is not in this repository. Sources: CPCB station data (through Open
 A scheduled job runs the model each day. The report tables are at [hippomasters/delhi-pm25-data](https://github.com/hippomasters/delhi-pm25-data).
 
 Author: Aditya Gadwal
+
+## License
+
+MIT. See [LICENSE](LICENSE).
