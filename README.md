@@ -29,7 +29,7 @@ Forecast for 18 Dec – 24 Dec 2026, made from data up to 17 Dec (dates in IST).
 
 <img src="docs/img/forecast.png" alt="Latest seven-day PM2.5 forecasts with their uncertainty ranges" width="100%">
 
-These are **PM2.5-based categories**, not the full multi-pollutant AQI. **Category** uses the CPCB breakpoints for daily PM2.5: Good 0–30, Satisfactory 31–60, Moderate 61–90, Poor 91–120, Very poor 121–250, Severe above 250 µg/m³. **Likely range**: the actual value falls inside it on about 9 days in 10.
+**Category** uses the CPCB breakpoints for daily PM2.5: Good 0–30, Satisfactory 31–60, Moderate 61–90, Poor 91–120, Very poor 121–250, Severe above 250 µg/m³. **Likely range**: the actual value falls inside it on about 9 days in 10.
 
 ## Why it matters
 
@@ -59,7 +59,7 @@ Tested on 2022–2026: each day, the model forecast the next 7 days using only d
 | 3 | 21 µg/m³ | 31 µg/m³ |
 | 7 | 23 µg/m³ | 37 µg/m³ |
 
-In the backtest, the actual value fell inside the 90% range on about 91 of 100 forecasts. These are average absolute errors, not guaranteed limits on a single day. No comparison with SAFAR, CAMS or another operational forecast has been run. Full method, results and limits: [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md).
+In the backtest, the actual value fell inside the 90% range on about 91 of 100 forecasts. Full method and results: [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md).
 
 ## Use the data
 
@@ -134,7 +134,7 @@ docs/                 technical report and figures
 
 - PM2.5: CPCB monitoring stations, through [OpenAQ](https://openaq.org).
 - Weather: [Open-Meteo](https://open-meteo.com) (ERA5 reanalysis and JMA forecasts), data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- The code is MIT-licensed ([LICENSE](LICENSE)). The tables in `report/` are derived from the sources above. If you reuse them, credit CPCB, OpenAQ and Open-Meteo and follow their terms. Open-Meteo’s [free-API access](https://open-meteo.com/en/terms) is restricted to non-commercial use; that restriction is not the CC BY data licence. OpenAQ requires compliance with [the original providers’ terms](https://docs.openaq.org/about/terms). These are derived forecasts and aggregates, not raw measurements; MIT does not relicense the source data.
+- Code: MIT ([LICENSE](LICENSE)). The tables in `report/` are derived from CPCB, OpenAQ and Open-Meteo data; credit them and follow their terms.
 
 ## Author
 
