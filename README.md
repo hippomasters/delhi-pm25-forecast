@@ -7,7 +7,7 @@ An end-to-end machine learning project that forecasts Delhi's air pollution (PM2
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-16181D" alt="Code licence MIT"></a>
 </p>
 
-**[See today’s forecast](#next-7-days)** · [Technical report](docs/TECHNICAL_REPORT.md)
+**[Open the live dashboard](https://app.powerbi.com/view?r=eyJrIjoiNjYxMzk5ZTgtZDFiMC00OGQ0LWFmNTEtZGVkMDA2OTczZTgzIiwidCI6ImQxZjE0MzQ4LWYxYjUtNGEwOS1hYzk5LTdlYmYyMTNjYmM4MSIsImMiOjEwfQ%3D%3D)** · [See today’s forecast](#next-7-days) · [Technical report](docs/TECHNICAL_REPORT.md)
 
 <img src="docs/img/hero.png" alt="Delhi’s pollution history since 2018 and the latest seven-day outlook" width="100%">
 
@@ -39,7 +39,7 @@ Last winter (Nov 2025 – Feb 2026), the project’s 25-station Delhi daily mean
 
 <img src="docs/img/pipeline.png" alt="Collect at 07:00 IST, forecast, publish the daily tables" width="100%">
 
-Around 07:00 IST a scheduled job collects hourly PM2.5 from 25 CPCB stations (through OpenAQ) and weather data from Open-Meteo. It makes the forecast and updates this page and [`report/`](report/). The Power BI report reloads at 09:00 IST.
+Around 07:00 IST a scheduled job collects hourly PM2.5 from 25 CPCB stations (through OpenAQ) and weather data from Open-Meteo. It makes the forecast and updates this page and [`report/`](report/). The [Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiNjYxMzk5ZTgtZDFiMC00OGQ0LWFmNTEtZGVkMDA2OTczZTgzIiwidCI6ImQxZjE0MzQ4LWYxYjUtNGEwOS1hYzk5LTdlYmYyMTNjYmM4MSIsImMiOjEwfQ%3D%3D) reloads at 15:00 IST.
 
 | Model | What it is |
 |---|---|
