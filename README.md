@@ -14,11 +14,10 @@ An end-to-end machine learning project that forecasts Delhi's air pollution (PM2
 ## Next 7 days
 
 <!-- forecast:start -->
-Forecast for 25 Dec – 31 Dec 2026, made from data up to 24 Dec (dates in IST).
+Forecast for 26 Dec – 31 Dec 2026, made from data up to 24 Dec (dates in IST).
 
 | Day | PM2.5 (µg/m³) | Category | Likely range |
 |---|---|---|---|
-| Fri 25 Dec | **182** | Very poor | 107–316 |
 | Sat 26 Dec | **173** | Very poor | 96–315 |
 | Sun 27 Dec | **182** | Very poor | 95–304 |
 | Mon 28 Dec | **172** | Very poor | 92–302 |
